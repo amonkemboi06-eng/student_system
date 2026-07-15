@@ -95,3 +95,20 @@ form{
     border-radius:10px;
     box-shadow:0 5px 15px rgba(0,0,0,0.2);
 }
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logout {
+    text-decoration: none;
+    color: white;
+    background: #007bff;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+.logout:hover {
+    background: #0056b3;
+}

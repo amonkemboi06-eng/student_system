@@ -1,3 +1,14 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php");
+    exit();
+}
+include "menu.php";
+include "db.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +18,7 @@
     <title>Student Registration</title>
 </head>
 <body>
-
+     <h2>Welcome, <?php echo $_SESSION['user']; ?></h2>
     <h2>Student Registration Form</h2>
 
     <form action="save_student.php" method="POST">

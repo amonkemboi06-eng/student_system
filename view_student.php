@@ -1,5 +1,12 @@
 <?php
+session_start();
+
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php");
+    exit();
+}
 // Connect to the database
+include "menu.php";
 include "db.php";
 $sql = "SELECT * FROM students ORDER BY CAST(SUBSTRING(reg_no,6,5) AS UNSIGNED) ASC";
 $result = mysqli_query ($conn,$sql);
@@ -12,9 +19,17 @@ $result = mysqli_query ($conn,$sql);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>View students</title>
 </head>
-<body>
-    <h2>Students Records</h2>
-    <table border="1">
+   <body>
+
+<div class="header">
+    <h2>Welcome, <?php echo $_SESSION['user']; ?></h2>
+</div>
+
+<hr>
+
+<h2>Students Records</h2>
+
+<table border="1">
     <tr>
         <th>ID</th>
         <th>Registration Number</th>

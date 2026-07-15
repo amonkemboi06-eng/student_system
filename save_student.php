@@ -1,5 +1,13 @@
 <?php
+session_start();
+
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php");
+    exit();
+  }
+
 // Connect to the database
+include "menu.php";
 include "db.php";
 
 // Check if form was submitted
@@ -12,22 +20,21 @@ $course = $_POST['course'];
 $gender = $_POST['gender'];
 $email = $_POST['email'];
 
-echo "Registration Number: " . $_POST['reg_number'] . "<br>";
-echo "Full Name: " . $_POST['full_name'] . "<br>";
-echo "Course: " . $_POST['course'] . "<br>";
-echo "Gender: " . $_POST['gender'] . "<br>";
-echo "Email: " . $_POST['email'];
 
  // SQL query
     $sql = "INSERT INTO students (reg_no, full_name, course, gender, email)
             VALUES ('$reg_no', '$full_name', '$course', '$gender', '$email')";
 
     // Execute query
-    if (mysqli_query($conn, $sql)) {
-        echo "<h2>Student registered successfully!</h2>";
-    } else {
-        echo "Error: " . mysqli_error($conn);
-    }
+if (mysqli_query($conn, $sql)) {
+    echo "<h2>Student registered successfully!</h2>";
+
+    echo "<script>
+            setTimeout(function(){
+                window.location.href='view_student.php';
+            }, 3000);
+          </script>";
+}
 
     // Close connection
     mysqli_close($conn);
@@ -42,7 +49,7 @@ echo "Email: " . $_POST['email'];
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="style.css">
 </head>
 <body>
     
