@@ -10,7 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = trim($_POST['email']);
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
-
+    $role = $_POST['role'];
     // Validate fields
     if (empty($full_name) || empty($email) || empty($password) || empty($confirm_password)) {
         $message = "All fields are required.";
@@ -42,8 +42,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
             // Insert user
-            $stmt = $conn->prepare("INSERT INTO users (fullname, email, password) VALUES (?, ?, ?)");
-            $stmt->bind_param("sss", $fullname, $email, $hashedPassword);
+            $stmt = $conn->prepare("INSERT INTO users (full_name, email, password, role) VALUES (?, ?, ?, ?)");
+            $stmt->bind_param("ssss", $full_name, $email, $hashedPassword, $role);
 
             if ($stmt->execute()) {
                 $message = "Registration successful!";
@@ -105,7 +105,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                name="confirm_password"
                placeholder="Confirm Password"
                required>
-
+        <select name="role" required>
+          <option value="student">Student</option>
+          <option value="admin">Administrator</option>
+        </select>
         <button type="submit">Register</button>
 
     </form>

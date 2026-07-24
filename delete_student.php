@@ -5,27 +5,59 @@ if (!isset($_SESSION['user'])) {
     header("Location: login.php");
     exit();
 }
-include 'db.php';
+
+// Only administrators can delete students
+if ($_SESSION['role'] != "admin") {
+    die("<h2>Access Denied</h2><p>Only administrators can delete student records.</p>");
+}
+
+include "db.php";
 
 // Check if ID is provided
 if (isset($_GET['id'])) {
 
     $id = $_GET['id'];
 
-    // Delete query
-    $sql = "DELETE FROM students WHERE id = '$id'";
+    // Prepared statement
+    $stmt = $conn->prepare("DELETE FROM students WHERE id = ?");
+    $stmt->bind_param("i", $id);
 
-    if (mysqli_query($conn, $sql)) {
+    if ($stmt->execute()) {
+        $userName = $_SESSION['user'];
 
-        // Redirect back after successful deletion
+$activity = "Deleted Student";
+
+$date = date("Y-m-d");
+
+$time = date("H:i:s");
+
+$log = $conn->prepare(
+"INSERT INTO logs(user,activity,date,time)
+VALUES(?,?,?,?)");
+
+$log->bind_param(
+"ssss",
+$userName,
+$activity,
+$date,
+$time
+);
+
+$log->execute();
+
+$log->close();
+
+        // Redirect after successful deletion
         header("Location: view_student.php");
         exit();
 
     } else {
 
-        echo "Error deleting record: " . mysqli_error($conn);
+        echo "Error deleting record: " . $stmt->error;
 
     }
+
+    $stmt->close();
 
 } else {
 
@@ -33,14 +65,5 @@ if (isset($_GET['id'])) {
 
 }
 
-mysqli_close($conn);
+$conn->close();
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-    
-</body>
-</html>
